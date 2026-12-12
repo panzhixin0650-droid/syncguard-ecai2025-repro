@@ -1,0 +1,132 @@
+{
+  "audited_at": "2026-12-12T22:17:44+0800",
+  "host": "notebook-2dab7697-510a-4aa9-b38d-7685bb48498b",
+  "user": "ma-user",
+  "platform": "Linux-5.10.0-182.0.0.95.r3450_282.hce2.x86_64-x86_64-with-glibc2.35",
+  "python": "3.10.6",
+  "torch": "2.1.0+cu121",
+  "cuda_available": false,
+  "gpu_name": null,
+  "cpu_count": 16,
+  "device_label": "ModelArts CPU 2 vCPUs",
+  "ckpt_file": "syncguard_v4_primary_32bit_ema196k.pt",
+  "ckpt_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+  "training_step": 196000,
+  "http_port_tested": 34371,
+  "frontend_index_bytes": 5819,
+  "sample_id": "1089-134686-0000",
+  "payload_tag": "SG25",
+  "snr_db": 28.874,
+  "embed_ms": 2986.83,
+  "sweep_ms": 12630.09,
+  "sweep_passed": "12/12",
+  "sweep_results": [
+    {
+      "attack": "clean",
+      "label": "无攻击 Clean",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "noise_20",
+      "label": "白噪声 20dB",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "mp3_64",
+      "label": "MP3 64kbps",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "lowpass_6000",
+      "label": "低通 6kHz*",
+      "unseen": true,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "resample_0.8",
+      "label": "重采样 0.8×*",
+      "unseen": true,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "tsm_0.8",
+      "label": "慢放 0.8× TSM",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "tsm_1.2",
+      "label": "快放 1.2× TSM",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "crop_0.2_middle",
+      "label": "裁剪 20%*",
+      "unseen": true,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "ps_0.9",
+      "label": "降调 0.9× PS",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "ps_1.05",
+      "label": "中间变调 1.05× PS",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "ps_1.1",
+      "label": "升调 1.1× PS",
+      "unseen": false,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    },
+    {
+      "attack": "jitter_100",
+      "label": "抖动 1/100*",
+      "unseen": true,
+      "correct": 32,
+      "total": 32,
+      "acc_percent": 100.0
+    }
+  ],
+  "crop30_correct": 32,
+  "jitter100_correct": 32,
+  "loc_ms": 15498.62,
+  "loc_center": {
+    "offset_sec": 0.0,
+    "window_start_sec": 1.0,
+    "pattern_acc": 100.0,
+    "payload_acc": 100.0,
+    "pattern_exact": true
+  },
+  "loc_100_windows": 16
+}

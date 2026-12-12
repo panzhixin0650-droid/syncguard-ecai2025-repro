@@ -47,9 +47,9 @@ def save_cloud_figure(out_path: Path, orig, marked, crop30, jitter100, sweep_res
                           wspace=0.22, hspace=0.34, left=0.06, right=0.97, top=0.86, bottom=0.10)
 
     fig.suptitle(
-        f"SyncGuard v4 — Huawei Cloud ModelArts Live Verification  |  "
-        f"{meta['host']} ({meta['device_label']})  |  12/12 = 32/32",
-        color="#FFFFFF", fontsize=13.5, fontweight="bold", x=0.5, y=0.95,
+        f"SyncGuard v4 — Huawei Cloud ModelArts Live Verification | "
+        f"{meta['device_label']} | 12/12 = 32/32",
+        color="#FFFFFF", fontsize=12.5, fontweight="bold", x=0.5, y=0.955,
     )
     fig.text(
         0.5, 0.905,
@@ -165,7 +165,15 @@ def main():
         sf.write(out_dir / "cloud_jitter100.wav", np.clip(jit100, -1, 1), 22050, subtype="PCM_16")
 
         gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
-        device_label = gpu_name or f"CPU {os.cpu_count()} vCPUs"
+        quota_cpus = os.cpu_count()
+        try:
+            q = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us").read_text().strip())
+            p = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").read_text().strip())
+            if q > 0 and p > 0:
+                quota_cpus = max(1, round(q / p))
+        except Exception:
+            pass
+        device_label = gpu_name or f"ModelArts CPU {quota_cpus} vCPUs"
         meta = {
             "audited_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "host": socket.gethostname(),

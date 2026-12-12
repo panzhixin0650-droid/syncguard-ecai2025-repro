@@ -3,10 +3,10 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+._*
 *.log
 .ipynb_checkpoints/
 outputs/
 tmp/
 dist/
 data/LibriSpeech/
-._*
