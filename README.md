@@ -31,14 +31,14 @@
 ### 1. 环境准备（Python 3.10+）
 
 ```bash
-git clone <你的仓库地址>
-cd syncguard-github-delivery
+git clone https://github.com/panzhixin0650-droid/syncguard-ecai2025-repro.git
+cd syncguard-ecai2025-repro
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-> **模型权重说明**：冻结终版主权重 `checkpoints/syncguard_v4_primary_32bit_ema196k.pt`（仅 **4.3 MB**，SHA256: `8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3`）已直接随仓库提供，克隆即可直接推理；同时提供云盘备份链接位（提交前可按需填入百度网盘备用链接：`[待补充百度网盘链接，提取码：xxxx]`）。
+> **模型权重说明**：冻结终版主权重 `checkpoints/syncguard_v4_primary_32bit_ema196k.pt`（仅 **4.3 MB**，SHA256: `8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3`）已直接随 GitHub 仓库分发，克隆即可直接推理，无需额外下载外部压缩包。
 
 ### 2. 一键命令行验证（无需浏览器，约 3 秒）
 
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 python scripts/quick_demo.py
 ```
 
-自动完成：加载 v4 权重校验 SHA256 → 嵌入 32-bit 暗语 `"SG25"`（SNR `~28.87 dB`）→ 跑完 12 项攻防实测（全绿 `12/12 = 32/32`）→ 跑完 33 窗口实时滑窗定位（`0.00s` 峰值 `100%`）。
+自动完成：加载 v4 权重并严格校验预期 SHA256 → 嵌入 32-bit 暗语 `"SG25"`（SNR `~28.87 dB`）→ 跑完 12 项攻防实测（全绿 `12/12 = 32/32`）→ 跑完 33 窗口实时滑窗定位（`0.00s` 峰值 `100%`）。
 
 ### 3. 启动实时交互演示工作台（Web Studio）
 
@@ -78,26 +78,44 @@ python huawei_cloud/verify_huawei_cloud.py
 
 ## 四、训练与全量评测复现命令
 
-如需从头在 LibriSpeech (`train-clean-100` / `test-clean`) 上复现训练与评测：
+> **硬件与数据前提**：日常推理、Web 工作台和 `quick_demo.py` 在普通 **CPU** 上即可直接运行；全量 LibriSpeech 训练与 2,620 句大批量评测需要 **NVIDIA CUDA GPU** 与 `pesq`（安装 `pip install -r requirements-eval.txt`），并先用 `scripts/prepare_librispeech.py` 将原始 `.flac` 转为 22.05 kHz `.npy` 与 `data/<split>.jsonl` 清单。
 
 ```bash
-# 全量 2,620 句评测（Tables 1–3, 18 项基准）
+# 0. 预处理 LibriSpeech 原始音频（生成 data/test-clean.jsonl 与 data/wav22k/）
+python scripts/prepare_librispeech.py --librispeech-dir /path/to/LibriSpeech/test-clean --split test-clean
+
+# 1. 全量 2,620 句评测（Tables 1–3, 18 项基准，需 CUDA + pesq）
 python evaluate.py \
   --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt \
-  --data-dir /path/to/LibriSpeech/test-clean \
+  --split test-clean --precision tf32 \
   --output results/recheck_test2620
 
-# 多时长灵活性（Table 4）与 98% 裁剪（Fig. 6）
-python scripts/evaluate_flexibility.py --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt --data-dir /path/to/LibriSpeech/test-clean
+# 2. 多时长灵活性（Table 4）与 98% 极端裁剪（Fig. 6）
+python scripts/evaluate_flexibility.py \
+  --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt \
+  --split test-clean --precision tf32 \
+  --output results/recheck_flexibility
 
-# 滑窗定位偏移（Fig. 7）与 614 句干净语音误报复测
-python scripts/evaluate_offsets.py --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt --data-dir /path/to/LibriSpeech/test-clean
+# 3. 滑窗定位偏移（Fig. 7）与 614 句干净语音误报复测
+python scripts/evaluate_offsets.py \
+  --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt \
+  --split test-clean --precision tf32 \
+  --output results/recheck_offsets
 
-# 单句耗时与 MACs 测量（Table 5）
-python scripts/benchmark_efficiency.py --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt
+# 4. 单句耗时与 MACs 测量（Table 5）
+python scripts/benchmark_efficiency.py \
+  --checkpoint checkpoints/syncguard_v4_primary_32bit_ema196k.pt \
+  --output results/recheck_efficiency.json
 
-# 多卡 DDP 训练（默认启用连续 sinc 变调 + speed_resample + 复合噪声 + 7.32 kHz 掩码）
-torchrun --nproc_per_node=8 train.py --help
+# 5. 多卡 DDP 训练（启用 v4 终版改进配置：连续 sinc + 纯变速 + 复合噪声 + 7.32 kHz 掩码）
+# 完整多阶段演进谱系见 results/PRIMARY_SELECTION.json；终版 Stage-2 平衡微调命令示例：
+torchrun --nproc_per_node=8 train.py \
+  --run v4_final_balanced --stage 2 \
+  --manifest data/train-clean-100.jsonl \
+  --encoder-norm batch --decoder-norm instance --energy-norm global \
+  --embedding-parameterization sqrt_relative --decoder-max-bin 340 \
+  --attack-profile paper_30_30_speed_balanced \
+  --lambda-e 1.05 --lr 8e-6 --ema-decay 0.999 --precision tf32
 ```
 
 ---

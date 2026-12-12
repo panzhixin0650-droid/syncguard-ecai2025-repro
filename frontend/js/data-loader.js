@@ -107,16 +107,7 @@ window.SG = window.SG || {};
     return String(attackType || "clean");
   }
 
-  let staticLocCursor = 0;
-
   SG.apiGet = async function (path) {
-    const B = window.SG_STATIC_BUNDLE;
-    if (B) {
-      if (path === "/api/health") return B.health;
-      if (path === "/api/metrics") return B.metrics;
-      if (path === "/api/samples") return { samples: B.samples || [] };
-      throw new Error(`静态离线包不支持接口 ${path}`);
-    }
     const res = await fetch(path, { cache: "no-store" });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -124,46 +115,6 @@ window.SG = window.SG || {};
   };
 
   SG.apiPost = async function (path, body) {
-    const B = window.SG_STATIC_BUNDLE;
-    if (B) {
-      const b = body || {};
-      if (path === "/api/embed") {
-        if (b.audio_b64) {
-          throw new Error("当前为静态离线展示包，上传或录音实时推理请启动本地 PyTorch 服务");
-        }
-        const sid = b.sample_id || (B.samples[0] && B.samples[0].id);
-        const dur = Number(b.duration_sec != null ? b.duration_sec : 2.0);
-        const hex = Array.isArray(b.bits) && b.bits.length === 32 ? SG.bits32ToHex(b.bits) : "0x53473235";
-        if (b._for_sweep && Math.abs(dur - 2.0) < 1e-6 && hex === "0x45434149" && B.sweeps && B.sweeps[sid]) {
-          return { ...B.sweeps[sid].embed };
-        }
-        if (!b._for_sweep && Math.abs(dur - 2.0) < 1e-6 && hex === "0x53473235" && B.embeds && B.embeds[sid]) {
-          return { ...B.embeds[sid] };
-        }
-        throw new Error("离线包内置 5 条示例语音与默认 2.0s / SG25 预置推理；自定义暗号或时长请启动本地服务");
-      }
-      if (path === "/api/attack-extract") {
-        const sid = B.embedSessions && B.embedSessions[b.session_id];
-        const spec = resolveStaticAttackSpec(b.attack_type, b.param);
-        const hit = sid && B.attacks && B.attacks[sid] && B.attacks[sid][spec];
-        if (hit) return { ...hit };
-        throw new Error("离线包内置全部 11 项默认破坏的真实 v4 推理结果；自定义滑块档位请启动本地服务");
-      }
-      if (path === "/api/attack-sweep") {
-        const sid = B.sweepSessions && B.sweepSessions[b.session_id];
-        const hit = sid && B.sweeps && B.sweeps[sid] && B.sweeps[sid].sweep;
-        if (hit) return { ...hit };
-        throw new Error("未找到对应样本的预置攻防实测结果");
-      }
-      if (path === "/api/localize") {
-        const list = B.localizes || [];
-        const byId = b.sample_id && list.find(x => x.sample_id === b.sample_id);
-        const pick = byId || list[staticLocCursor++ % Math.max(1, list.length)];
-        if (pick) return { ...pick.result };
-        throw new Error("离线包未包含滑窗扫描数据");
-      }
-      throw new Error(`静态离线包不支持接口 ${path}`);
-    }
     const res = await fetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -199,13 +150,12 @@ window.SG = window.SG || {};
     const dot = document.getElementById("status-dot");
     const live = !!(health && health.status === "live");
 
-    const isStatic = !!(health && health.static_mode);
     if (pill) pill.classList.toggle("live", live);
-    if (label) label.textContent = isStatic ? "离线静态展示" : live ? "模型实时就绪" : "模型未连接";
+    if (label) label.textContent = live ? "模型实时就绪" : "模型未连接";
     if (dot) dot.classList.toggle("live", live);
 
     if (live) {
-      setText("status-conn", isStatic ? "离线静态包 · 真实 v4 预置推理" : "后端在线 · 模型实时就绪");
+      setText("status-conn", "后端在线 · 模型实时就绪");
       const sha = String(health.checkpoint_sha256 || "");
       const stepK = health.training_step ? `${Math.round(health.training_step / 1000)}k` : "—";
       setText("status-checkpoint", `v4 EMA-${stepK} · ${sha ? sha.slice(0, 8) : "—"}`);

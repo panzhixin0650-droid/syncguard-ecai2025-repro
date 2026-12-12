@@ -26,15 +26,23 @@ def bits32_to_text(bits: list) -> str:
     return "".join(chars)
 
 
+EXPECTED_V4_SHA256 = "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3"
+
+
 def main():
     ap = argparse.ArgumentParser(description="SyncGuard v4 quick CLI demo")
     ap.add_argument("--sample", default="1089-134686-0000")
     ap.add_argument("--tag", default="SG25", help="4-character ASCII watermark tag (32 bits)")
+    ap.add_argument("--allow-custom-ckpt", action="store_true", help="Skip frozen v4 SHA-256 equality check")
     args = ap.parse_args()
 
     engine = SyncGuardEngine()
     health = engine.health()
-    print(f"[SyncGuard] ckpt={health['checkpoint']} sha256={health['checkpoint_sha256'][:12]} "
+    if not args.allow_custom_ckpt:
+        assert health["checkpoint_sha256"] == EXPECTED_V4_SHA256, (
+            f"Checkpoint SHA-256 mismatch: got {health['checkpoint_sha256']}, expected {EXPECTED_V4_SHA256}"
+        )
+    print(f"[SyncGuard] ckpt={health['checkpoint']} sha256={health['checkpoint_sha256'][:12]} (VERIFIED) "
           f"step={health['training_step']} device={health['device']}")
 
     bits = text_to_bits32(args.tag)

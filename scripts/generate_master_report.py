@@ -44,6 +44,12 @@ def main():
     eff = load_json(rroot / "efficiency.json")
     offsets = load_json(rroot / "offsets/summary.json")
     ps_grid = load_json(rroot / "primary_ps_grid/summary.json")
+    if not (primary and primary_proto):
+        raise SystemExit(
+            f"[guard] Missing raw evaluation outputs under {rroot}/primary_test2620/. "
+            "Refusing to overwrite frozen results/MASTER_METRICS.json & MASTER_TABLES.md. "
+            "Run evaluate.py first or pass --results-root / --out-json / --out-md."
+        )
 
     lines = ["# SyncGuard Clean From-Scratch Full Reproduction — Master Tables", ""]
     if primary and primary_proto:

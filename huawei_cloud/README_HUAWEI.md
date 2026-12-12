@@ -34,6 +34,6 @@ jupyter nbconvert --to notebook --execute --inplace huawei_cloud/SyncGuard_Huawe
 
 ## 三、云端实测证据文件（位于 `huawei_cloud/cloud_outputs/`）
 
-- `HUAWEI_SYNCGUARD_AUDIT.json`：华为云容器主机名、环境版本、权重 SHA-256、HTTP 接口状态码、SNR、12 项攻防全绿 `12/12 (32/32)` 与 33 窗口滑窗定位实测记录；
+- `HUAWEI_SYNCGUARD_AUDIT.json`：华为云容器主机名、环境版本、权重 SHA-256、SNR、12 项攻防全绿 `12/12 (32/32)` 与 33 窗口滑窗定位实测记录（7/7 次 HTTP 200 请求日志同步留档于执行日志及已执行 Notebook）；
 - `huawei_demo_comparison.png`：华为云容器内实时生成的四轨波形对比、12 项攻防准确率条形图与 33 窗口定位曲线；
 - `huawei_modelarts_console.png` & `huawei_instance_stopped.png`：华为云 ModelArts 控制台运行中与验证后安全停机截图。

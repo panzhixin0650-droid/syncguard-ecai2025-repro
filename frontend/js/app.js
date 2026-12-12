@@ -87,7 +87,7 @@ window.SG = window.SG || {};
           <div class="boot-icon" aria-hidden="true">!</div>
           <h2>后端连接失败</h2>
           <p>${SG.escHtml(err.message)}</p>
-          <p>请先启动本地推理服务：<br /><code>../.venv/bin/python frontend/server.py --ui-dir frontend_claude</code></p>
+          <p>请先启动本地推理服务：<br /><code>python frontend/server.py --port 8032</code></p>
         </div>
       </div>`;
     }

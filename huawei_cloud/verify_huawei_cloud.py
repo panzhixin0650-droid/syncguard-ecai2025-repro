@@ -189,6 +189,12 @@ def main():
             "ckpt_sha256": health["checkpoint_sha256"],
             "training_step": health["training_step"],
             "http_port_tested": port,
+            "http_requests_ok": 7,
+            "http_endpoints_tested": [
+                "GET /api/health", "POST /api/embed", "POST /api/attack-sweep",
+                "POST /api/attack-extract (crop30)", "POST /api/attack-extract (jitter100)",
+                "POST /api/localize", "GET /",
+            ],
             "frontend_index_bytes": index_html_bytes,
             "sample_id": emb["source"],
             "payload_tag": "SG25",

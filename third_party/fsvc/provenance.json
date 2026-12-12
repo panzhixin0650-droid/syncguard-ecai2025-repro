@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/kosta-pmf/audio-watermarking",
+  "commit": "4a9918928e2b2e65b71621243f531b7d79efe42c",
+  "license": "MIT",
+  "author_official": false,
+  "original_sha256": "d9dcd8581742ca6191d84d4383a25e9a9b6210120be9e07b52a6db14eecb97cd",
+  "patched_sha256": "a330f34f56f1abd295fc03efd1674dcab54fb4497e3e983b0e703734c6da518c",
+  "patches": {
+    "gamma1 = gamma1 * sr/44100": "gamma_low = gamma1 * sr/44100",
+    "gamma2 = gamma2 * sr/44100": "gamma_high = gamma2 * sr/44100",
+    "int(gamma1*len(frame))": "int(gamma_low*len(frame))",
+    "int(gamma2*len(frame)+1)": "int(gamma_high*len(frame)+1)"
+  },
+  "occurrences": {
+    "gamma1 = gamma1 * sr/44100": 2,
+    "gamma2 = gamma2 * sr/44100": 2,
+    "int(gamma1*len(frame))": 2,
+    "int(gamma2*len(frame)+1)": 2
+  },
+  "band_scaling": "Preserve upstream gamma * sr/44100 literally; no inverse-scaling correction",
+  "scope": "FSVC public reimplementation, not independent verification of the authors' full implementation",
+  "time": 1792213284.101589
+}

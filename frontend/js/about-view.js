@@ -33,13 +33,13 @@ window.SG = window.SG || {};
       ],
       [
         "7.32 kHz 抗混叠掩码与滑窗定位验证",
-        `定位解码器误用 > 7.4 kHz 空带悬崖引发重采样混叠与窄带说话人 8463 跌至 69.55% 的根因，在 STFT 入口引入零参数 7.32 kHz（bin 340）静态掩码，将同 74 句抬升至 <b>99.24%</b>，重采样 0.8× 与 6 kHz 低通均达 <b>${res08.toFixed(2)}% / ${lp6k.toFixed(2)}%</b>；同步完成 614 句 Fig. 7 滑窗偏移复现及干净语音 <b>${cleanFp}</b> 零误报诊断。`,
-        [`说话人 8463: 99.24%`, `重采样/低通 100%`, `干净误报 ${cleanFp}`],
+        `定位解码器误用 > 7.4 kHz 空带悬崖引发重采样混叠与高频截止音频跌至 69.55% 的根因，在 STFT 入口引入零参数 7.32 kHz（bin 340）静态掩码，将同 74 条音频抬升至 <b>99.24%</b>，重采样 0.8× 与 6 kHz 低通均达 <b>${res08.toFixed(2)}% / ${lp6k.toFixed(2)}%</b>；同步完成 614 句 Fig. 7 滑窗偏移复现及干净语音 <b>${cleanFp}</b> 零误报诊断。`,
+        [`高频截止音频: 99.24%`, `重采样/低通 100%`, `干净误报 ${cleanFp}`],
       ],
       [
         "实时推理引擎与交互工作台研发",
-        `设计并实现全栈 PyTorch 实时推理后端与暗黑交互工作台，涵盖三轨时间轴音频水印现场演示、12 项攻防一键实测、FSVC/DeAR 全量对照、33 窗口实时滑窗定位扫描及架构图解，并完成 1280×720 至 1920×1080 及窄屏分屏的全分辨率自适应。`,
-        [`PyTorch 实时推理`, `7 页交互工作台`, `离线单文件静态包`],
+        `设计并实现全栈 PyTorch 实时推理后端与暗黑交互工作台，涵盖三轨时间轴音频水印现场演示、12 项攻防一键实测、FSVC/DeAR 全量对照、33 窗口实时滑窗定位扫描及架构图解，并完成 1280×720 至 1920×1080 自适应与华为云 ModelArts 实测部署。`,
+        [`PyTorch 实时推理`, `7 页交互工作台`, `华为云 ModelArts 实测`],
       ],
     ];
 
@@ -79,7 +79,7 @@ window.SG = window.SG || {};
           <div class="about-stats" aria-label="项目关键成绩">
             <div class="about-stat"><b>${p.snr_db_mean.toFixed(2)} dB</b><span>音质 SNR</span></div>
             <div class="about-stat"><b>${p.pesq_wb16k_mean.toFixed(3)}</b><span>WB-PESQ</span></div>
-            <div class="about-stat"><b>${avg18.toFixed(2)}%</b><span>18 项攻击均分</span></div>
+            <div class="about-stat"><b>${avg18.toFixed(2)}%</b><span>18 项评测均分</span></div>
             <div class="about-stat"><b>${oodAvg.toFixed(2)}%</b><span>OOD 7 项泛化</span></div>
           </div>
         </aside>
