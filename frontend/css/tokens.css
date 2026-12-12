@@ -1,0 +1,169 @@
+/* SyncGuard · Obsidian Mastering Studio — design tokens
+   Refined pro-dark studio palette + a readable Simplified-Chinese type scale. */
+:root {
+  color-scheme: dark;
+
+  /* --- Obsidian surfaces ------------------------------------------------- */
+  --obsidian-0: #0d1016;   /* page / app background */
+  --obsidian-1: #131822;   /* primary panel */
+  --obsidian-2: #1a2130;   /* raised card */
+  --obsidian-3: #212b3d;   /* hover / active surface */
+  --inset: #090d14;        /* canvas, code, timecode wells */
+
+  /* --- Hairlines & grid -------------------------------------------------- */
+  --line: #2a374f;
+  --line-soft: #1f2a3e;
+  --line-strong: #3b4c6b;
+  --grid-line: #222f44;
+
+  /* --- Text (high-legibility studio dark contrast) ----------------------- */
+  --text: #f1f5fc;
+  --text-dim: #c5d0e4;
+  --text-mute: #98a6bf;
+
+  /* --- Accents ----------------------------------------------------------- */
+  --accent: #4e9cff;
+  --accent-hi: #8bbaff;
+  --accent-wash: rgba(78, 156, 255, 0.12);
+  --accent-line: rgba(78, 156, 255, 0.45);
+
+  --ok: #34d399;           /* emerald · verified */
+  --ok-hi: #6ee7b7;
+  --ok-wash: rgba(52, 211, 153, 0.12);
+  --ok-line: rgba(52, 211, 153, 0.42);
+
+  --warn: #f59e0b;         /* amber · attack highlight */
+  --warn-hi: #fbbf24;
+  --warn-wash: rgba(245, 158, 11, 0.12);
+  --warn-line: rgba(245, 158, 11, 0.42);
+
+  --err: #f87171;
+  --err-hi: #fca5a5;
+  --err-wash: rgba(248, 113, 113, 0.12);
+  --err-line: rgba(248, 113, 113, 0.42);
+
+  /* --- Semantic track colours ------------------------------------------- */
+  --track-carrier: #9fd0ec;  /* original voice */
+  --track-wm: #6ee7c8;       /* invisible watermark residual */
+  --track-fx: #f8c26b;       /* attacked / distorted signal */
+
+  /* --- Type -------------------------------------------------------------- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* --- Responsive fluid shell & readable type scale --------------------- */
+  --topbar-h: clamp(48px, 5.4dvh, 58px);
+  --status-h: clamp(28px, 3.1dvh, 34px);
+
+  --fs-display: clamp(21px, 1.65vw, 28px);
+  --fs-h1: clamp(18px, 1.35vw, 22px);
+  --fs-h2: clamp(14.5px, 1.05vw, 17px);
+  --fs-h3: clamp(13.5px, 0.96vw, 15.5px);
+  --fs-body: clamp(13.5px, 0.95vw, 15px);
+  --fs-small: clamp(13px, 0.9vw, 14px);
+  --fs-micro: clamp(12px, 0.85vw, 13px);   /* crisp readable floor, zero squinty text */
+
+  /* --- Geometry ---------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --r-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 16px 40px rgba(0, 0, 0, 0.26);
+  --shadow-lift: 0 22px 56px rgba(0, 0, 0, 0.38);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--obsidian-0);
+  color: var(--text);
+  font: 400 var(--fs-body) / 1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.3; font-weight: 650; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+input[type="text"], input.byte-char, code, pre, td, .data-table, .selectable {
+  user-select: text;
+}
+
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(button, a, input, select, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbars: thin, quiet, consistent across panes. */
+.pane-scroll,
+.page,
+.os-page,
+.os-card-body,
+.table-wrap,
+.lb-stage {
+  scrollbar-width: thin;
+  scrollbar-color: #2b374c transparent;
+}
+.pane-scroll::-webkit-scrollbar,
+.page::-webkit-scrollbar,
+.os-page::-webkit-scrollbar,
+.os-card-body::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.lb-stage::-webkit-scrollbar { width: 8px; height: 8px; }
+.pane-scroll::-webkit-scrollbar-track,
+.page::-webkit-scrollbar-track,
+.os-page::-webkit-scrollbar-track,
+.os-card-body::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track,
+.lb-stage::-webkit-scrollbar-track { background: transparent; }
+.pane-scroll::-webkit-scrollbar-thumb,
+.page::-webkit-scrollbar-thumb,
+.os-page::-webkit-scrollbar-thumb,
+.os-card-body::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+.lb-stage::-webkit-scrollbar-thumb {
+  background: #2b374c;
+  border-radius: 6px;
+  border: 2px solid var(--obsidian-0);
+}
+.pane-scroll::-webkit-scrollbar-thumb:hover,
+.page::-webkit-scrollbar-thumb:hover,
+.os-page::-webkit-scrollbar-thumb:hover,
+.os-card-body::-webkit-scrollbar-thumb:hover,
+.table-wrap::-webkit-scrollbar-thumb:hover,
+.lb-stage::-webkit-scrollbar-thumb:hover { background: #3a4a64; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

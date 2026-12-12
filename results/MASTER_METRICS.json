@@ -1,0 +1,1850 @@
+{
+  "primary": {
+    "utterances": 2620,
+    "expected_utterances": 2620,
+    "complete": true,
+    "snr_db_mean": 28.288975797310293,
+    "snr_db_std": 1.1675487275684426,
+    "pesq_wb16k_mean": 4.169646701002432,
+    "pesq_valid": 2601,
+    "pesq_failed": 19,
+    "attacks": {
+      "clean": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.9618320610687
+      },
+      "resample_0.8": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.9618320610687
+      },
+      "resample_0.9": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.9618320610687
+      },
+      "noise_20": {
+        "acc_percent": 99.63621183206106,
+        "correct_bits": 83535,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 91.10687022900764
+      },
+      "noise_30": {
+        "acc_percent": 99.9964217557252,
+        "correct_bits": 83837,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.8854961832061
+      },
+      "mp3_64": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.92366412213741
+      },
+      "amplitude_0.85": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.9618320610687
+      },
+      "requant_8": {
+        "acc_percent": 99.61116412213741,
+        "correct_bits": 83514,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 96.41221374045801
+      },
+      "lowpass_6000": {
+        "acc_percent": 99.99761450381679,
+        "correct_bits": 83838,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.92366412213741
+      },
+      "jitter_100": {
+        "acc_percent": 99.1412213740458,
+        "correct_bits": 83120,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 83.05343511450381
+      },
+      "tsm_0.8": {
+        "acc_percent": 99.9582538167939,
+        "correct_bits": 83805,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.04580152671755
+      },
+      "tsm_0.9": {
+        "acc_percent": 99.8843034351145,
+        "correct_bits": 83743,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 97.78625954198473
+      },
+      "tsm_1.1": {
+        "acc_percent": 99.8807251908397,
+        "correct_bits": 83740,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 97.51908396946565
+      },
+      "tsm_1.2": {
+        "acc_percent": 99.86999045801527,
+        "correct_bits": 83731,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 96.18320610687023
+      },
+      "crop_0.1": {
+        "acc_percent": 99.9988072519084,
+        "correct_bits": 83839,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.9618320610687
+      },
+      "crop_0.2": {
+        "acc_percent": 99.98807251908397,
+        "correct_bits": 83830,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.8473282442748
+      },
+      "ps_0.9": {
+        "acc_percent": 99.16149809160305,
+        "correct_bits": 83137,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 83.12977099236642
+      },
+      "ps_1.1": {
+        "acc_percent": 99.46684160305344,
+        "correct_bits": 83393,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 87.70992366412214
+      }
+    },
+    "created_at": 1796965134.6947076,
+    "pesq_nb16k_mean": 4.2241740855320336,
+    "pesq_nb16k_valid": 2602,
+    "pesq_nb8k_mean": 4.243912974871403,
+    "pesq_nb8k_valid": 2606
+  },
+  "primary_protocol": {
+    "checkpoint": "checkpoints/syncguard_v4_primary_32bit_ema196k.pt",
+    "checkpoint_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+    "training_step": 196000,
+    "method": "syncguard",
+    "baseline_provenance": null,
+    "inference_precision": "tf32",
+    "parameter_averaging": {
+      "method": "ema",
+      "decay": 0.999,
+      "updates": 30000,
+      "start_step": 166000,
+      "raw_checkpoint": "stage2_step0196000.pt"
+    },
+    "model_config": {
+      "bits": 32,
+      "channels": 56,
+      "ablation": null,
+      "encoder_norm": "batch",
+      "decoder_norm": "instance",
+      "energy_norm": "global",
+      "embedding_parameterization": "sqrt_relative",
+      "block_style": "default",
+      "input_normalize": true,
+      "decoder_max_bin": 340
+    },
+    "split": "test-clean",
+    "manifest_sha256": "f9e59f6f0cdc0d0a4a460f9cf53bde72b3fd12e4d3761fc6b44d4219217fb52e",
+    "eval_code_sha256": "7252532c33eb6725fb4984a9dced3878aac9cfda244b4e2faaa14ee0ab648120",
+    "segment_seconds": 1.0,
+    "minimum_original_seconds": 0.0,
+    "bits_per_segment": 32,
+    "message_policy": "per_utterance",
+    "payload_bps": 32.0,
+    "seed": 20261017,
+    "attacks": [
+      "clean",
+      "resample_0.8",
+      "resample_0.9",
+      "noise_20",
+      "noise_30",
+      "mp3_64",
+      "amplitude_0.85",
+      "requant_8",
+      "lowpass_6000",
+      "jitter_100",
+      "tsm_0.8",
+      "tsm_0.9",
+      "tsm_1.1",
+      "tsm_1.2",
+      "crop_0.1",
+      "crop_0.2",
+      "ps_0.9",
+      "ps_1.1"
+    ],
+    "backend": "librosa1024",
+    "utterances": 2620,
+    "created_at": 1796965031.3783422
+  },
+  "ps_grid": {
+    "utterances": 2620,
+    "expected_utterances": 2620,
+    "complete": true,
+    "snr_db_mean": 28.288975797310293,
+    "snr_db_std": 1.1675487275684426,
+    "pesq_wb16k_mean": 4.169646701002432,
+    "pesq_valid": 2601,
+    "pesq_failed": 19,
+    "attacks": {
+      "ps_0.9": {
+        "acc_percent": 99.16149809160305,
+        "correct_bits": 83137,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 83.12977099236642
+      },
+      "ps_0.92": {
+        "acc_percent": 98.67366412213741,
+        "correct_bits": 82728,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 70.87786259541984
+      },
+      "ps_0.95": {
+        "acc_percent": 98.15124045801527,
+        "correct_bits": 82290,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 72.40458015267176
+      },
+      "ps_0.98": {
+        "acc_percent": 99.50262404580153,
+        "correct_bits": 83423,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 88.62595419847328
+      },
+      "ps_0.99": {
+        "acc_percent": 99.97495229007633,
+        "correct_bits": 83819,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 99.35114503816794
+      },
+      "ps_1.01": {
+        "acc_percent": 99.73878816793894,
+        "correct_bits": 83621,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 94.19847328244275
+      },
+      "ps_1.02": {
+        "acc_percent": 99.11617366412214,
+        "correct_bits": 83099,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 79.9618320610687
+      },
+      "ps_1.05": {
+        "acc_percent": 98.03435114503817,
+        "correct_bits": 82192,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 68.2442748091603
+      },
+      "ps_1.08": {
+        "acc_percent": 98.48878816793894,
+        "correct_bits": 82573,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 68.12977099236642
+      },
+      "ps_1.1": {
+        "acc_percent": 99.46684160305344,
+        "correct_bits": 83393,
+        "total_bits": 83840,
+        "utterances": 2620,
+        "perfect_messages_percent": 87.70992366412214
+      }
+    },
+    "created_at": 1796965245.185244,
+    "pesq_nb16k_mean": 4.2241740855320336,
+    "pesq_nb16k_valid": 2602,
+    "pesq_nb8k_mean": 4.243912974871403,
+    "pesq_nb8k_valid": 2606
+  },
+  "baselines": {
+    "fsvc": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 21.955722120125213,
+      "snr_db_std": 5.622208577841806,
+      "pesq_wb16k_mean": 4.1214100384153065,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.86283396946565,
+          "correct_bits": 83725,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.00763358778626
+        },
+        "resample_0.8": {
+          "acc_percent": 99.85567748091603,
+          "correct_bits": 83719,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 98.89312977099236
+        },
+        "resample_0.9": {
+          "acc_percent": 99.85687022900764,
+          "correct_bits": 83720,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 98.93129770992367
+        },
+        "noise_20": {
+          "acc_percent": 88.01288167938931,
+          "correct_bits": 73790,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 7.595419847328245
+        },
+        "noise_30": {
+          "acc_percent": 95.4699427480916,
+          "correct_bits": 80042,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 42.63358778625954
+        },
+        "mp3_64": {
+          "acc_percent": 99.66722328244275,
+          "correct_bits": 83561,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 93.3206106870229
+        },
+        "amplitude_0.85": {
+          "acc_percent": 99.86283396946565,
+          "correct_bits": 83725,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.00763358778626
+        },
+        "requant_8": {
+          "acc_percent": 91.43606870229007,
+          "correct_bits": 76660,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 22.442748091603054
+        },
+        "lowpass_6000": {
+          "acc_percent": 95.17533396946565,
+          "correct_bits": 79795,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 26.870229007633586
+        },
+        "jitter_100": {
+          "acc_percent": 94.68153625954199,
+          "correct_bits": 79381,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 23.931297709923665
+        },
+        "tsm_0.8": {
+          "acc_percent": 68.37905534351145,
+          "correct_bits": 57329,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_0.9": {
+          "acc_percent": 66.94656488549619,
+          "correct_bits": 56128,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_1.1": {
+          "acc_percent": 63.91937022900763,
+          "correct_bits": 53590,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_1.2": {
+          "acc_percent": 62.344942748091604,
+          "correct_bits": 52270,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "crop_0.1": {
+          "acc_percent": 51.13788167938932,
+          "correct_bits": 42874,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "crop_0.2": {
+          "acc_percent": 50.39957061068702,
+          "correct_bits": 42255,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_0.9": {
+          "acc_percent": 59.36784351145038,
+          "correct_bits": 49774,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_1.1": {
+          "acc_percent": 62.01574427480916,
+          "correct_bits": 51994,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        }
+      },
+      "created_at": 1796719315.0671144,
+      "pesq_nb16k_mean": 4.16462310463717,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.192682969597606,
+      "pesq_nb8k_valid": 2606
+    },
+    "dear": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 26.131250235247204,
+      "snr_db_std": 3.9512680765898724,
+      "pesq_wb16k_mean": 2.9901004024134337,
+      "pesq_valid": 2620,
+      "pesq_failed": 0,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.99809160305344,
+          "correct_bits": 261995,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "resample_0.8": {
+          "acc_percent": 99.99770992366412,
+          "correct_bits": 261994,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.77099236641222
+        },
+        "resample_0.9": {
+          "acc_percent": 99.99809160305344,
+          "correct_bits": 261995,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "noise_20": {
+          "acc_percent": 99.99122137404581,
+          "correct_bits": 261977,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.23664122137404
+        },
+        "noise_30": {
+          "acc_percent": 99.99809160305344,
+          "correct_bits": 261995,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "mp3_64": {
+          "acc_percent": 99.99503816793893,
+          "correct_bits": 261987,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.54198473282443
+        },
+        "amplitude_0.85": {
+          "acc_percent": 99.99809160305344,
+          "correct_bits": 261995,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "requant_8": {
+          "acc_percent": 99.67824427480916,
+          "correct_bits": 261157,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 98.01526717557252
+        },
+        "lowpass_6000": {
+          "acc_percent": 99.76068702290077,
+          "correct_bits": 261373,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 83.62595419847328
+        },
+        "jitter_100": {
+          "acc_percent": 52.62977099236641,
+          "correct_bits": 137890,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_0.8": {
+          "acc_percent": 51.2675572519084,
+          "correct_bits": 134321,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_0.9": {
+          "acc_percent": 52.39465648854962,
+          "correct_bits": 137274,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_1.1": {
+          "acc_percent": 50.72290076335878,
+          "correct_bits": 132894,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "tsm_1.2": {
+          "acc_percent": 50.46221374045802,
+          "correct_bits": 132211,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "crop_0.1": {
+          "acc_percent": 72.65,
+          "correct_bits": 190343,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "crop_0.2": {
+          "acc_percent": 69.78587786259541,
+          "correct_bits": 182839,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_0.9": {
+          "acc_percent": 50.133206106870226,
+          "correct_bits": 131349,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_1.1": {
+          "acc_percent": 49.84961832061069,
+          "correct_bits": 130606,
+          "total_bits": 262000,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        }
+      },
+      "created_at": 1796719777.0913582,
+      "pesq_nb16k_mean": 4.067059028603649,
+      "pesq_nb16k_valid": 2620,
+      "pesq_nb8k_mean": 4.1052683365254,
+      "pesq_nb8k_valid": 2620
+    }
+  },
+  "flexibility": {
+    "0.5s": {
+      "utterances": 614,
+      "expected_utterances": 614,
+      "complete": true,
+      "snr_db_mean": 28.720562250799468,
+      "snr_db_std": 1.5167240931884653,
+      "pesq_wb16k_mean": 4.282963459308331,
+      "pesq_valid": 598,
+      "pesq_failed": 16,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.97964169381108,
+          "correct_bits": 19644,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 99.51140065146579
+        },
+        "noise_20": {
+          "acc_percent": 97.5111970684039,
+          "correct_bits": 19159,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 56.188925081433226
+        },
+        "noise_30": {
+          "acc_percent": 99.96437296416939,
+          "correct_bits": 19641,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 98.8599348534202
+        }
+      },
+      "created_at": 1796965298.4812562,
+      "pesq_nb16k_mean": 4.290019714652593,
+      "pesq_nb16k_valid": 597,
+      "pesq_nb8k_mean": 4.305122668926533,
+      "pesq_nb8k_valid": 598
+    },
+    "1s": {
+      "utterances": 614,
+      "expected_utterances": 614,
+      "complete": true,
+      "snr_db_mean": 28.497481137460824,
+      "snr_db_std": 1.2188219984961381,
+      "pesq_wb16k_mean": 4.1700693309701835,
+      "pesq_valid": 604,
+      "pesq_failed": 10,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_20": {
+          "acc_percent": 99.55211726384364,
+          "correct_bits": 19560,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 89.08794788273616
+        },
+        "noise_30": {
+          "acc_percent": 99.99491042345277,
+          "correct_bits": 19647,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 99.8371335504886
+        }
+      },
+      "created_at": 1796965322.0192714,
+      "pesq_nb16k_mean": 4.218844729809722,
+      "pesq_nb16k_valid": 605,
+      "pesq_nb8k_mean": 4.238118959612273,
+      "pesq_nb8k_valid": 607
+    },
+    "5s": {
+      "utterances": 614,
+      "expected_utterances": 614,
+      "complete": true,
+      "snr_db_mean": 28.25246847219126,
+      "snr_db_std": 0.8540323415533824,
+      "pesq_wb16k_mean": 4.105400690426656,
+      "pesq_valid": 614,
+      "pesq_failed": 0,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_20": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_30": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        }
+      },
+      "created_at": 1796965358.7835906,
+      "pesq_nb16k_mean": 4.189249782686513,
+      "pesq_nb16k_valid": 614,
+      "pesq_nb8k_mean": 4.210189201156169,
+      "pesq_nb8k_valid": 614
+    },
+    "10s": {
+      "utterances": 614,
+      "expected_utterances": 614,
+      "complete": true,
+      "snr_db_mean": 28.21315634765548,
+      "snr_db_std": 0.7982615660659328,
+      "pesq_wb16k_mean": 4.096957182651234,
+      "pesq_valid": 614,
+      "pesq_failed": 0,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_20": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_30": {
+          "acc_percent": 100.0,
+          "correct_bits": 19648,
+          "total_bits": 19648,
+          "utterances": 614,
+          "perfect_messages_percent": 100.0
+        }
+      },
+      "created_at": 1796965414.7720208,
+      "pesq_nb16k_mean": 4.184272434501772,
+      "pesq_nb16k_valid": 614,
+      "pesq_nb8k_mean": 4.205510643483762,
+      "pesq_nb8k_valid": 614
+    }
+  },
+  "cropping_10s": {
+    "utterances": 614,
+    "expected_utterances": 614,
+    "complete": true,
+    "snr_db_mean": 28.21315634765548,
+    "snr_db_std": 0.7982615660659328,
+    "pesq_wb16k_mean": 4.096957182651234,
+    "pesq_valid": 614,
+    "pesq_failed": 0,
+    "attacks": {
+      "clean": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.1_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.2_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.4_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.6_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.75_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.85_start": {
+        "acc_percent": 99.98982084690553,
+        "correct_bits": 19646,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.6742671009772
+      },
+      "crop_0.9_start": {
+        "acc_percent": 99.93383550488599,
+        "correct_bits": 19635,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 98.8599348534202
+      },
+      "crop_0.92_start": {
+        "acc_percent": 99.80659609120521,
+        "correct_bits": 19610,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 97.06840390879479
+      },
+      "crop_0.94_start": {
+        "acc_percent": 98.87520358306189,
+        "correct_bits": 19427,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 90.71661237785017
+      },
+      "crop_0.96_start": {
+        "acc_percent": 95.98941368078177,
+        "correct_bits": 18860,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 78.0130293159609
+      },
+      "crop_0.98_start": {
+        "acc_percent": 89.69360749185668,
+        "correct_bits": 17623,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 34.69055374592834
+      },
+      "crop_0.1_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.2_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.4_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.6_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.75_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.85_middle": {
+        "acc_percent": 99.94910423452768,
+        "correct_bits": 19638,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.3485342019544
+      },
+      "crop_0.9_middle": {
+        "acc_percent": 99.251832247557,
+        "correct_bits": 19501,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 96.57980456026058
+      },
+      "crop_0.92_middle": {
+        "acc_percent": 98.65635179153094,
+        "correct_bits": 19384,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 94.13680781758957
+      },
+      "crop_0.94_middle": {
+        "acc_percent": 97.69442182410424,
+        "correct_bits": 19195,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 87.13355048859935
+      },
+      "crop_0.96_middle": {
+        "acc_percent": 95.51099348534201,
+        "correct_bits": 18766,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 68.56677524429968
+      },
+      "crop_0.98_middle": {
+        "acc_percent": 87.23534201954398,
+        "correct_bits": 17140,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 14.495114006514658
+      },
+      "crop_0.1_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.2_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.4_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.6_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.75_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.85_end": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.9_end": {
+        "acc_percent": 99.93892508143323,
+        "correct_bits": 19636,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.51140065146579
+      },
+      "crop_0.92_end": {
+        "acc_percent": 99.76587947882736,
+        "correct_bits": 19602,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 97.55700325732899
+      },
+      "crop_0.94_end": {
+        "acc_percent": 99.38925081433224,
+        "correct_bits": 19528,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 93.32247557003258
+      },
+      "crop_0.96_end": {
+        "acc_percent": 96.66632736156352,
+        "correct_bits": 18993,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 77.85016286644951
+      },
+      "crop_0.98_end": {
+        "acc_percent": 88.23798859934854,
+        "correct_bits": 17337,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 24.267100977198698
+      }
+    },
+    "created_at": 1796965479.760973,
+    "pesq_nb16k_mean": 4.184272434501772,
+    "pesq_nb16k_valid": 614,
+    "pesq_nb8k_mean": 4.205510643483762,
+    "pesq_nb8k_valid": 614
+  },
+  "cropping_1s": {
+    "utterances": 614,
+    "expected_utterances": 614,
+    "complete": true,
+    "snr_db_mean": 28.497481137460824,
+    "snr_db_std": 1.2188219984961381,
+    "pesq_wb16k_mean": 4.1700693309701835,
+    "pesq_valid": 604,
+    "pesq_failed": 10,
+    "attacks": {
+      "clean": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.1_start": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.2_start": {
+        "acc_percent": 99.98473127035831,
+        "correct_bits": 19645,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.8371335504886
+      },
+      "crop_0.4_start": {
+        "acc_percent": 99.56229641693811,
+        "correct_bits": 19562,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 96.9055374592834
+      },
+      "crop_0.6_start": {
+        "acc_percent": 97.48065960912052,
+        "correct_bits": 19153,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 84.20195439739413
+      },
+      "crop_0.75_start": {
+        "acc_percent": 94.71701954397395,
+        "correct_bits": 18610,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 54.39739413680782
+      },
+      "crop_0.85_start": {
+        "acc_percent": 87.29641693811075,
+        "correct_bits": 17152,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 13.517915309446254
+      },
+      "crop_0.1_middle": {
+        "acc_percent": 100.0,
+        "correct_bits": 19648,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 100.0
+      },
+      "crop_0.2_middle": {
+        "acc_percent": 99.97455211726384,
+        "correct_bits": 19643,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.51140065146579
+      },
+      "crop_0.4_middle": {
+        "acc_percent": 99.87785016286645,
+        "correct_bits": 19624,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 96.57980456026058
+      },
+      "crop_0.6_middle": {
+        "acc_percent": 98.82430781758957,
+        "correct_bits": 19417,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 75.57003257328991
+      },
+      "crop_0.75_middle": {
+        "acc_percent": 94.09609120521172,
+        "correct_bits": 18488,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 30.45602605863192
+      },
+      "crop_0.85_middle": {
+        "acc_percent": 83.55557817589576,
+        "correct_bits": 16417,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 3.745928338762215
+      },
+      "crop_0.1_end": {
+        "acc_percent": 99.99491042345277,
+        "correct_bits": 19647,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.8371335504886
+      },
+      "crop_0.2_end": {
+        "acc_percent": 99.84731270358306,
+        "correct_bits": 19618,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 99.185667752443
+      },
+      "crop_0.4_end": {
+        "acc_percent": 99.2671009771987,
+        "correct_bits": 19504,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 96.25407166123779
+      },
+      "crop_0.6_end": {
+        "acc_percent": 97.40940553745928,
+        "correct_bits": 19139,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 84.20195439739413
+      },
+      "crop_0.75_end": {
+        "acc_percent": 93.73473127035831,
+        "correct_bits": 18417,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 50.3257328990228
+      },
+      "crop_0.85_end": {
+        "acc_percent": 84.39535830618892,
+        "correct_bits": 16582,
+        "total_bits": 19648,
+        "utterances": 614,
+        "perfect_messages_percent": 7.003257328990228
+      }
+    },
+    "created_at": 1796965505.7507882,
+    "pesq_nb16k_mean": 4.218844729809722,
+    "pesq_nb16k_valid": 605,
+    "pesq_nb8k_mean": 4.238118959612273,
+    "pesq_nb8k_valid": 607
+  },
+  "efficiency": {
+    "checkpoint": "checkpoints/syncguard_v4_primary_32bit_ema196k.pt",
+    "checkpoint_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+    "precision": "tf32",
+    "hardware": "NVIDIA L20Z",
+    "parameters": {
+      "encoder": 696770,
+      "decoder": 423793
+    },
+    "encoder": {
+      "conv_linear_macs_g": 30.17699928,
+      "conv_linear_2mac_gflops": 60.35399856,
+      "wall_ms_mean": 3.6352651566267014,
+      "wall_ms_median": 3.6066249012947083,
+      "cuda_ms_mean": 3.6137020802497863,
+      "cuda_ms_median": 3.586192011833191
+    },
+    "decoder": {
+      "conv_linear_macs_g": 18.08021304,
+      "conv_linear_2mac_gflops": 36.16042608,
+      "wall_ms_mean": 2.3435045033693314,
+      "wall_ms_median": 2.3082438856363297,
+      "cuda_ms_mean": 2.309163844585419,
+      "cuda_ms_median": 2.283392071723938
+    }
+  },
+  "offsets": {
+    "checkpoint": "checkpoints/syncguard_v4_primary_32bit_ema196k.pt",
+    "checkpoint_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+    "split": "test-clean",
+    "manifest_sha256": "f9e59f6f0cdc0d0a4a460f9cf53bde72b3fd12e4d3761fc6b44d4219217fb52e",
+    "eval_code_sha256": "e1a492e863f4dd992ce3c1e3297709a7c64cd804e83b914bbf00d2960d420fb2",
+    "utterances": 614,
+    "pattern": "10101100",
+    "placement": "random",
+    "clean_mean_abs_dev_from_0.5": 0.20459215084533738,
+    "clean_pattern_fp_percent": 0.0,
+    "offsets": {
+      "-0.80": {
+        "acc_percent": 56.468851791530945,
+        "pattern_bit_acc_percent": 54.377035830618894,
+        "payload_bit_acc_percent": 57.16612377850163,
+        "pattern_exact_match_percent": 0.9771986970684039
+      },
+      "-0.75": {
+        "acc_percent": 60.479438110749186,
+        "pattern_bit_acc_percent": 57.75651465798045,
+        "payload_bit_acc_percent": 61.3870792616721,
+        "pattern_exact_match_percent": 1.791530944625407
+      },
+      "-0.70": {
+        "acc_percent": 65.30944625407166,
+        "pattern_bit_acc_percent": 62.84609120521173,
+        "payload_bit_acc_percent": 66.13056460369164,
+        "pattern_exact_match_percent": 4.071661237785016
+      },
+      "-0.65": {
+        "acc_percent": 71.02504071661238,
+        "pattern_bit_acc_percent": 68.6685667752443,
+        "payload_bit_acc_percent": 71.81053203040173,
+        "pattern_exact_match_percent": 7.6547231270358305
+      },
+      "-0.60": {
+        "acc_percent": 77.07145765472313,
+        "pattern_bit_acc_percent": 74.71498371335505,
+        "payload_bit_acc_percent": 77.85694896851248,
+        "pattern_exact_match_percent": 16.123778501628664
+      },
+      "-0.55": {
+        "acc_percent": 82.29845276872965,
+        "pattern_bit_acc_percent": 80.37459283387622,
+        "payload_bit_acc_percent": 82.93973941368078,
+        "pattern_exact_match_percent": 25.732899022801302
+      },
+      "-0.50": {
+        "acc_percent": 87.72394136807817,
+        "pattern_bit_acc_percent": 86.80781758957654,
+        "payload_bit_acc_percent": 88.02931596091206,
+        "pattern_exact_match_percent": 40.71661237785016
+      },
+      "-0.45": {
+        "acc_percent": 91.2917345276873,
+        "pattern_bit_acc_percent": 90.18729641693811,
+        "payload_bit_acc_percent": 91.6598805646037,
+        "pattern_exact_match_percent": 52.442996742671006
+      },
+      "-0.40": {
+        "acc_percent": 94.28440553745928,
+        "pattern_bit_acc_percent": 93.56677524429968,
+        "payload_bit_acc_percent": 94.52361563517915,
+        "pattern_exact_match_percent": 66.28664495114006
+      },
+      "-0.35": {
+        "acc_percent": 96.5492671009772,
+        "pattern_bit_acc_percent": 96.23371335504886,
+        "payload_bit_acc_percent": 96.65445168295331,
+        "pattern_exact_match_percent": 79.96742671009773
+      },
+      "-0.30": {
+        "acc_percent": 98.18302117263843,
+        "pattern_bit_acc_percent": 98.10667752442997,
+        "payload_bit_acc_percent": 98.2084690553746,
+        "pattern_exact_match_percent": 88.59934853420195
+      },
+      "-0.25": {
+        "acc_percent": 98.9108306188925,
+        "pattern_bit_acc_percent": 98.92100977198697,
+        "payload_bit_acc_percent": 98.90743756786102,
+        "pattern_exact_match_percent": 94.29967426710098
+      },
+      "-0.20": {
+        "acc_percent": 99.36889250814332,
+        "pattern_bit_acc_percent": 99.45032573289902,
+        "payload_bit_acc_percent": 99.34174809989142,
+        "pattern_exact_match_percent": 97.39413680781759
+      },
+      "-0.15": {
+        "acc_percent": 99.66917752442997,
+        "pattern_bit_acc_percent": 99.6742671009772,
+        "payload_bit_acc_percent": 99.66748099891423,
+        "pattern_exact_match_percent": 98.37133550488599
+      },
+      "-0.10": {
+        "acc_percent": 99.86767100977198,
+        "pattern_bit_acc_percent": 99.87785016286645,
+        "payload_bit_acc_percent": 99.8642779587405,
+        "pattern_exact_match_percent": 99.51140065146579
+      },
+      "-0.05": {
+        "acc_percent": 99.91347719869707,
+        "pattern_bit_acc_percent": 99.8371335504886,
+        "payload_bit_acc_percent": 99.93892508143323,
+        "pattern_exact_match_percent": 99.51140065146579
+      },
+      "0.00": {
+        "acc_percent": 99.95928338762215,
+        "pattern_bit_acc_percent": 99.9185667752443,
+        "payload_bit_acc_percent": 99.9728555917481,
+        "pattern_exact_match_percent": 99.8371335504886
+      },
+      "0.05": {
+        "acc_percent": 99.89820846905538,
+        "pattern_bit_acc_percent": 99.85749185667753,
+        "payload_bit_acc_percent": 99.91178067318133,
+        "pattern_exact_match_percent": 99.6742671009772
+      },
+      "0.10": {
+        "acc_percent": 99.86767100977198,
+        "pattern_bit_acc_percent": 99.8371335504886,
+        "payload_bit_acc_percent": 99.87785016286645,
+        "pattern_exact_match_percent": 99.6742671009772
+      },
+      "0.15": {
+        "acc_percent": 99.78114820846906,
+        "pattern_bit_acc_percent": 99.69462540716613,
+        "payload_bit_acc_percent": 99.8099891422367,
+        "pattern_exact_match_percent": 98.37133550488599
+      },
+      "0.20": {
+        "acc_percent": 99.56738599348535,
+        "pattern_bit_acc_percent": 99.40960912052117,
+        "payload_bit_acc_percent": 99.6199782844734,
+        "pattern_exact_match_percent": 97.06840390879479
+      },
+      "0.25": {
+        "acc_percent": 99.23656351791531,
+        "pattern_bit_acc_percent": 99.12459283387622,
+        "payload_bit_acc_percent": 99.27388707926167,
+        "pattern_exact_match_percent": 95.11400651465799
+      },
+      "0.30": {
+        "acc_percent": 98.52911237785017,
+        "pattern_bit_acc_percent": 98.26954397394137,
+        "payload_bit_acc_percent": 98.61563517915309,
+        "pattern_exact_match_percent": 90.71661237785017
+      },
+      "0.35": {
+        "acc_percent": 97.53155537459283,
+        "pattern_bit_acc_percent": 97.04804560260587,
+        "payload_bit_acc_percent": 97.69272529858848,
+        "pattern_exact_match_percent": 85.50488599348535
+      },
+      "0.40": {
+        "acc_percent": 96.21844462540717,
+        "pattern_bit_acc_percent": 95.88762214983713,
+        "payload_bit_acc_percent": 96.32871878393051,
+        "pattern_exact_match_percent": 80.13029315960912
+      },
+      "0.45": {
+        "acc_percent": 93.95358306188925,
+        "pattern_bit_acc_percent": 93.22068403908794,
+        "payload_bit_acc_percent": 94.19788273615636,
+        "pattern_exact_match_percent": 68.72964169381108
+      },
+      "0.50": {
+        "acc_percent": 90.97109120521172,
+        "pattern_bit_acc_percent": 90.02442996742671,
+        "payload_bit_acc_percent": 91.28664495114006,
+        "pattern_exact_match_percent": 56.67752442996743
+      },
+      "0.55": {
+        "acc_percent": 87.29641693811075,
+        "pattern_bit_acc_percent": 86.38029315960912,
+        "payload_bit_acc_percent": 87.60179153094462,
+        "pattern_exact_match_percent": 44.299674267100976
+      },
+      "0.60": {
+        "acc_percent": 82.4053338762215,
+        "pattern_bit_acc_percent": 80.96498371335505,
+        "payload_bit_acc_percent": 82.88545059717698,
+        "pattern_exact_match_percent": 28.664495114006513
+      },
+      "0.65": {
+        "acc_percent": 77.38701140065146,
+        "pattern_bit_acc_percent": 76.11970684039088,
+        "payload_bit_acc_percent": 77.80944625407166,
+        "pattern_exact_match_percent": 19.706840390879478
+      },
+      "0.70": {
+        "acc_percent": 71.79865635179154,
+        "pattern_bit_acc_percent": 70.52117263843648,
+        "payload_bit_acc_percent": 72.22448425624322,
+        "pattern_exact_match_percent": 10.586319218241043
+      },
+      "0.75": {
+        "acc_percent": 65.85912052117264,
+        "pattern_bit_acc_percent": 63.70114006514658,
+        "payload_bit_acc_percent": 66.578447339848,
+        "pattern_exact_match_percent": 4.071661237785016
+      },
+      "0.80": {
+        "acc_percent": 60.63212540716612,
+        "pattern_bit_acc_percent": 57.34934853420195,
+        "payload_bit_acc_percent": 61.726384364820845,
+        "pattern_exact_match_percent": 1.3029315960912051
+      }
+    },
+    "created_at": 1796965535.9614828
+  },
+  "tbl6": {
+    "budget_steps": 68000,
+    "full_58k": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 27.835318742402567,
+      "snr_db_std": 1.423126836133102,
+      "pesq_wb16k_mean": 4.107402160964256,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.98568702290076,
+          "correct_bits": 83828,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "jitter_100": {
+          "acc_percent": 94.15672709923665,
+          "correct_bits": 78941,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 19.16030534351145
+        },
+        "tsm_0.9": {
+          "acc_percent": 99.32609732824427,
+          "correct_bits": 83275,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 90.83969465648855
+        },
+        "tsm_1.1": {
+          "acc_percent": 99.40481870229007,
+          "correct_bits": 83341,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 91.06870229007633
+        },
+        "ps_0.9": {
+          "acc_percent": 97.12309160305344,
+          "correct_bits": 81428,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 51.45038167938932
+        },
+        "ps_1.1": {
+          "acc_percent": 97.26860687022901,
+          "correct_bits": 81550,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 60.0
+        }
+      },
+      "created_at": 1796957878.7700872,
+      "pesq_nb16k_mean": 4.182665388094838,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.20391947721758,
+      "pesq_nb8k_valid": 2606
+    },
+    "no_tsm_58k": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 28.76739464892477,
+      "snr_db_std": 1.406076848117252,
+      "pesq_wb16k_mean": 4.161938370992843,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.99522900763358,
+          "correct_bits": 83836,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.8854961832061
+        },
+        "jitter_100": {
+          "acc_percent": 94.63501908396947,
+          "correct_bits": 79342,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 20.34351145038168
+        },
+        "tsm_0.9": {
+          "acc_percent": 96.06035305343511,
+          "correct_bits": 80537,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 47.25190839694657
+        },
+        "tsm_1.1": {
+          "acc_percent": 96.31679389312977,
+          "correct_bits": 80752,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 50.11450381679389
+        },
+        "ps_0.9": {
+          "acc_percent": 95.99833015267176,
+          "correct_bits": 80485,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 38.20610687022901
+        },
+        "ps_1.1": {
+          "acc_percent": 95.92795801526718,
+          "correct_bits": 80426,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 44.847328244274806
+        }
+      },
+      "created_at": 1796957995.0408175,
+      "pesq_nb16k_mean": 4.2166813086033965,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.235824797122367,
+      "pesq_nb8k_valid": 2606
+    },
+    "no_ps_58k": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 30.51570764135758,
+      "snr_db_std": 1.1746058240430037,
+      "pesq_wb16k_mean": 4.464824438736742,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 83840,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 100.0
+        },
+        "jitter_100": {
+          "acc_percent": 76.53029580152672,
+          "correct_bits": 64163,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.11450381679389313
+        },
+        "tsm_0.9": {
+          "acc_percent": 99.9988072519084,
+          "correct_bits": 83839,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.9618320610687
+        },
+        "tsm_1.1": {
+          "acc_percent": 99.99284351145039,
+          "correct_bits": 83834,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.77099236641222
+        },
+        "ps_0.9": {
+          "acc_percent": 46.573234732824424,
+          "correct_bits": 39047,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_1.1": {
+          "acc_percent": 45.8611641221374,
+          "correct_bits": 38450,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        }
+      },
+      "created_at": 1796958098.5266292,
+      "pesq_nb16k_mean": 4.413539274209834,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.421057141202281,
+      "pesq_nb8k_valid": 2606
+    },
+    "full": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 27.835318742402567,
+      "snr_db_std": 1.423126836133102,
+      "pesq_wb16k_mean": 4.107402160964256,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.98568702290076,
+          "correct_bits": 83828,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.80916030534351
+        },
+        "jitter_100": {
+          "acc_percent": 94.15672709923665,
+          "correct_bits": 78941,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 19.16030534351145
+        },
+        "tsm_0.9": {
+          "acc_percent": 99.32609732824427,
+          "correct_bits": 83275,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 90.83969465648855
+        },
+        "tsm_1.1": {
+          "acc_percent": 99.40481870229007,
+          "correct_bits": 83341,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 91.06870229007633
+        },
+        "ps_0.9": {
+          "acc_percent": 97.12309160305344,
+          "correct_bits": 81428,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 51.45038167938932
+        },
+        "ps_1.1": {
+          "acc_percent": 97.26860687022901,
+          "correct_bits": 81550,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 60.0
+        }
+      },
+      "created_at": 1796957878.7700872,
+      "pesq_nb16k_mean": 4.182665388094838,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.20391947721758,
+      "pesq_nb8k_valid": 2606
+    },
+    "no_tsm": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 28.76739464892477,
+      "snr_db_std": 1.406076848117252,
+      "pesq_wb16k_mean": 4.161938370992843,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.99522900763358,
+          "correct_bits": 83836,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.8854961832061
+        },
+        "jitter_100": {
+          "acc_percent": 94.63501908396947,
+          "correct_bits": 79342,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 20.34351145038168
+        },
+        "tsm_0.9": {
+          "acc_percent": 96.06035305343511,
+          "correct_bits": 80537,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 47.25190839694657
+        },
+        "tsm_1.1": {
+          "acc_percent": 96.31679389312977,
+          "correct_bits": 80752,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 50.11450381679389
+        },
+        "ps_0.9": {
+          "acc_percent": 95.99833015267176,
+          "correct_bits": 80485,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 38.20610687022901
+        },
+        "ps_1.1": {
+          "acc_percent": 95.92795801526718,
+          "correct_bits": 80426,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 44.847328244274806
+        }
+      },
+      "created_at": 1796957995.0408175,
+      "pesq_nb16k_mean": 4.2166813086033965,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.235824797122367,
+      "pesq_nb8k_valid": 2606
+    },
+    "no_ps": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 30.51570764135758,
+      "snr_db_std": 1.1746058240430037,
+      "pesq_wb16k_mean": 4.464824438736742,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 83840,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 100.0
+        },
+        "jitter_100": {
+          "acc_percent": 76.53029580152672,
+          "correct_bits": 64163,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.11450381679389313
+        },
+        "tsm_0.9": {
+          "acc_percent": 99.9988072519084,
+          "correct_bits": 83839,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.9618320610687
+        },
+        "tsm_1.1": {
+          "acc_percent": 99.99284351145039,
+          "correct_bits": 83834,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.77099236641222
+        },
+        "ps_0.9": {
+          "acc_percent": 46.573234732824424,
+          "correct_bits": 39047,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        },
+        "ps_1.1": {
+          "acc_percent": 45.8611641221374,
+          "correct_bits": 38450,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 0.0
+        }
+      },
+      "created_at": 1796958098.5266292,
+      "pesq_nb16k_mean": 4.413539274209834,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.421057141202281,
+      "pesq_nb8k_valid": 2606
+    }
+  },
+  "capacity": {
+    "32": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 29.581433529773722,
+      "snr_db_std": 1.3541892546553782,
+      "pesq_wb16k_mean": 4.369581700929629,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 83840,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_20": {
+          "acc_percent": 98.96111641221374,
+          "correct_bits": 82969,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 79.80916030534351
+        },
+        "noise_30": {
+          "acc_percent": 99.98687977099236,
+          "correct_bits": 83829,
+          "total_bits": 83840,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.69465648854961
+        }
+      },
+      "created_at": 1796718833.123339,
+      "pesq_nb16k_mean": 4.353421139588821,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.363990689824383,
+      "pesq_nb8k_valid": 2606
+    },
+    "64": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 28.57673135243189,
+      "snr_db_std": 1.2434223413286083,
+      "pesq_wb16k_mean": 4.145496268860884,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 100.0,
+          "correct_bits": 167680,
+          "total_bits": 167680,
+          "utterances": 2620,
+          "perfect_messages_percent": 100.0
+        },
+        "noise_20": {
+          "acc_percent": 98.26514790076335,
+          "correct_bits": 164771,
+          "total_bits": 167680,
+          "utterances": 2620,
+          "perfect_messages_percent": 54.9236641221374
+        },
+        "noise_30": {
+          "acc_percent": 99.9600429389313,
+          "correct_bits": 167613,
+          "total_bits": 167680,
+          "utterances": 2620,
+          "perfect_messages_percent": 98.47328244274809
+        }
+      },
+      "created_at": 1796718884.5042017,
+      "pesq_nb16k_mean": 4.235409274181891,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.2514092887445125,
+      "pesq_nb8k_valid": 2606
+    },
+    "96": {
+      "utterances": 2620,
+      "expected_utterances": 2620,
+      "complete": true,
+      "snr_db_mean": 28.047432569955525,
+      "snr_db_std": 1.2868195310517927,
+      "pesq_wb16k_mean": 4.224439885285395,
+      "pesq_valid": 2601,
+      "pesq_failed": 19,
+      "attacks": {
+        "clean": {
+          "acc_percent": 99.99522900763358,
+          "correct_bits": 251508,
+          "total_bits": 251520,
+          "utterances": 2620,
+          "perfect_messages_percent": 99.54198473282443
+        },
+        "noise_20": {
+          "acc_percent": 96.07228053435115,
+          "correct_bits": 241641,
+          "total_bits": 251520,
+          "utterances": 2620,
+          "perfect_messages_percent": 22.404580152671755
+        },
+        "noise_30": {
+          "acc_percent": 99.71453562340967,
+          "correct_bits": 250802,
+          "total_bits": 251520,
+          "utterances": 2620,
+          "perfect_messages_percent": 90.68702290076335
+        }
+      },
+      "created_at": 1796718935.3093157,
+      "pesq_nb16k_mean": 4.28312257901235,
+      "pesq_nb16k_valid": 2602,
+      "pesq_nb8k_mean": 4.29792721145261,
+      "pesq_nb8k_valid": 2606
+    }
+  }
+}

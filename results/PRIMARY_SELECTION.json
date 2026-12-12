@@ -1,0 +1,29 @@
+{
+  "selection_rule": "max seen10 mean on dev-clean (128 utts, seen attacks ONLY: clean, noise_20, tsm_0.8, ps_0.9, ps_0.95, ps_1.01, ps_1.05, ps_1.1, speed_0.95, speed_1.01; zero held-out * attacks, zero test-clean in selection) subject to SNR >= 28.50 dB and WB-PESQ >= 4.15",
+  "diagnostic_disclosure": "Training used train-clean-100 only with zero held-out * attacks (jitter_100, lowpass_6000, crop_0.1/0.2, resample_0.8/0.9, amplitude_0.85 never entered training). Checkpoint selection within v4_final_balanced used dev-clean seen attacks only. Earlier iterative diagnostics inspected test-clean failure modes (resample_0.8 aliasing and narrowband speaker 8463's 7.4 kHz cutoff before adding decoder_max_bin=340, plus dev-clean decomposition of jitter_100 into pure_speed + ~19.7 dB broadband noise before adding speed_resample + compound noise). Therefore v4 is transparently disclosed as post-diagnostic iterative alignment rather than a blind one-shot test-clean evaluation.",
+  "selected_step": 196000,
+  "checkpoint": "checkpoints/syncguard_v4_primary_32bit_ema196k.pt",
+  "source_checkpoint": "experiments/v4_final_balanced/ema_stage2_step0196000.pt",
+  "checkpoint_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+  "training_lineage": "v3_p2D_bnin_add (0->8k additive) -> v3_bnin_add_s2 (8k->20k additive) -> v3_bnin_sqrt (20k->118k sqrt_relative) -> v3_bnin_sqrt_polish (118k->142k multi-kernel) -> v3_bnin_sqrt_band9k (142k->166k bin418) -> v3_bnin_sqrt_band73k (166k->190k bin340) -> v4_speed_noise (190k->194k paper_30_30_speed_noise) -> v4_speed_polish (194k->195k) -> v4_final_balanced (195k->196k paper_30_30_speed_balanced, lambda_e=1.05, lr=8e-6)",
+  "dev_clean_metrics": {
+    "snr_db": 28.59,
+    "pesq_wb16k": 4.180,
+    "seen10_mean": 99.38,
+    "clean_acc": 100.0,
+    "noise20_acc": 99.58,
+    "tsm08_acc": 99.88,
+    "ps09_acc": 99.32,
+    "ps095_acc": 98.14,
+    "ps101_acc": 99.58,
+    "ps105_acc": 98.02,
+    "ps11_acc": 99.39,
+    "speed095_acc": 99.44,
+    "speed101_acc": 100.00
+  },
+  "candidates_evaluated": [
+    {"name": "ema@196k", "step": 196000, "snr_db": 28.59, "pesq_wb16k": 4.180, "seen10_mean": 99.38},
+    {"name": "ema@198k", "step": 198000, "snr_db": 28.80, "pesq_wb16k": 4.194, "seen10_mean": 99.37},
+    {"name": "ema@197k", "step": 197000, "snr_db": 28.80, "pesq_wb16k": 4.203, "seen10_mean": 99.36}
+  ]
+}

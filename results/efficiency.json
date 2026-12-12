@@ -1,0 +1,26 @@
+{
+  "checkpoint": "checkpoints/syncguard_v4_primary_32bit_ema196k.pt",
+  "checkpoint_sha256": "8d5812002dfb09289f4da61b9c1381263be437be05ba9ec9516e545aa1253ef3",
+  "precision": "tf32",
+  "hardware": "NVIDIA L20Z",
+  "parameters": {
+    "encoder": 696770,
+    "decoder": 423793
+  },
+  "encoder": {
+    "conv_linear_macs_g": 30.17699928,
+    "conv_linear_2mac_gflops": 60.35399856,
+    "wall_ms_mean": 3.6352651566267014,
+    "wall_ms_median": 3.6066249012947083,
+    "cuda_ms_mean": 3.6137020802497863,
+    "cuda_ms_median": 3.586192011833191
+  },
+  "decoder": {
+    "conv_linear_macs_g": 18.08021304,
+    "conv_linear_2mac_gflops": 36.16042608,
+    "wall_ms_mean": 2.3435045033693314,
+    "wall_ms_median": 2.3082438856363297,
+    "cuda_ms_mean": 2.309163844585419,
+    "cuda_ms_median": 2.283392071723938
+  }
+}

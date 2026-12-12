@@ -1,0 +1,40 @@
+{
+  "provenance": "Transcribed reference values ONLY, not results of this reproduction. Gan et al., arXiv:2508.17121v1, Tables 1-3.",
+  "table1": {
+    "FSVC": {"snr_db": 24.23, "pesq": 3.72},
+    "FDLM": {"snr_db": 25.83, "pesq": 3.74},
+    "DeAR": {"snr_db": 26.13, "pesq": 3.82},
+    "DRAW": {"snr_db": 27.17, "pesq": 3.93},
+    "SyncGuard": {"snr_db": 28.27, "pesq": 4.02}
+  },
+  "table2_3_columns": ["FSVC", "FDLM", "DeAR", "DRAW", "SyncGuard"],
+  "table2_3_acc_percent": {
+    "resample_0.8": [96.21, 96.32, 99.74, 99.85, 99.91],
+    "resample_0.9": [96.71, 96.85, 99.73, 99.92, 100.0],
+    "noise_20": [82.03, 61.89, 99.92, 96.37, 99.64],
+    "noise_30": [90.15, 62.45, 99.88, 99.83, 100.0],
+    "mp3_64": [92.11, 90.37, 99.37, 99.53, 100.0],
+    "amplitude_0.85": [100.0, 98.24, 99.92, 99.94, 100.0],
+    "requant_8": [97.72, 75.43, 99.71, 99.91, 99.82],
+    "lowpass_6000": [84.83, 77.25, 98.62, 98.32, 98.72],
+    "jitter_100": [79.81, 82.63, 99.82, 99.93, 100.0],
+    "tsm_0.8": [50.91, 56.38, 49.47, 80.83, 97.72],
+    "tsm_0.9": [51.32, 51.91, 55.87, 95.36, 100.0],
+    "tsm_1.1": [50.61, 57.18, 53.29, 99.05, 100.0],
+    "tsm_1.2": [50.72, 50.34, 47.72, 98.13, 98.36],
+    "crop_0.1": [49.33, 50.78, 79.54, 89.62, 100.0],
+    "crop_0.2": [51.24, 50.61, 62.73, 79.37, 100.0],
+    "ps_0.9": [51.42, 50.73, 62.08, 98.04, 99.92],
+    "ps_1.1": [47.25, 50.41, 61.89, 99.60, 99.83]
+  },
+  "unseen_training_parameters": ["resample_0.8", "resample_0.9", "amplitude_0.85", "lowpass_6000", "jitter_100", "crop_0.1", "crop_0.2"],
+  "table6_provenance": "Transcribed reference values ONLY from SyncGuard Table 6; not locally measured controls.",
+  "table6_columns": ["full", "no_tsm", "no_ps"],
+  "table6_acc_percent": {
+    "jitter_100": [100.0, 99.13, 99.18],
+    "tsm_0.9": [100.0, 90.04, 100.0],
+    "tsm_1.1": [100.0, 91.38, 100.0],
+    "ps_0.9": [99.92, 95.32, 61.32],
+    "ps_1.1": [99.83, 94.37, 59.64]
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1016" />
+    <meta
+      name="description"
+      content="SyncGuard · 音频隐形水印交互工作台：抗变速、变调、裁剪与噪声干扰的 32 位水印现场演示。"
+    />
+    <title>SyncGuard · 音频隐形水印工作台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131822' stroke='%234E9CFF' stroke-width='1.5'/%3E%3Cpath d='M5 16h4l2.5-7 3.5 14 3.5-11 2.5 8 2-4h4' stroke='%23E9EEF8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/tokens.css?v=20261211v14" />
+    <link rel="stylesheet" href="css/layout.css?v=20261211v20" />
+    <link rel="stylesheet" href="css/studio.css?v=20261211v19" />
+  </head>
+  <body>
+    <div class="studio-app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 22 22" width="20" height="20">
+              <path
+                d="M3 11h2.6l1.8-5 2.7 10 2.5-7.5 1.8 5 1.2-2.5H19"
+                fill="none"
+                stroke="#E9EEF8"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SyncGuard</span>
+            <span class="brand-sub">音频隐形水印工作台</span>
+          </span>
+        </div>
+
+        <nav class="mode-tabs" id="mode-tabs" aria-label="工作台功能切换">
+          <button class="mode-tab active" data-view="editor" type="button" aria-current="page">现场演示</button>
+          <button class="mode-tab" data-view="batch" type="button">方法对比</button>
+          <button class="mode-tab" data-view="benchmarks" type="button">论文完整数据</button>
+          <button class="mode-tab" data-view="localize" type="button">滑窗定位</button>
+          <button class="mode-tab" data-view="improve" type="button">方法改进</button>
+          <button class="mode-tab" data-view="arch" type="button">原理解析</button>
+          <button class="mode-tab" data-view="about" type="button">关于我们</button>
+        </nav>
+
+        <div class="topbar-right">
+          <span class="health-pill" id="health-indicator" title="后端推理引擎连接状态">
+            <i class="dot" aria-hidden="true"></i><span id="health-label">模型加载中</span>
+          </span>
+          <button class="btn-export" id="global-export" type="button" disabled title="下载已嵌入水印的 WAV 音频">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 2.5v7.5M5 7l3 3 3-3M3 12.5h10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>下载水印音频</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-root" id="workspace-root" tabindex="-1"></main>
+
+      <footer class="status-bar" id="status-strip" aria-label="系统状态">
+        <div class="status-group">
+          <span class="status-item">
+            <i class="status-dot" id="status-dot" aria-hidden="true"></i>
+            <b id="status-conn">正在连接推理引擎</b>
+          </span>
+          <span class="status-sep">|</span>
+          <span class="status-item">权重 <b id="status-checkpoint">—</b></span>
+          <span class="status-sep">|</span>
+          <span class="status-item" id="status-device">—</span>
+        </div>
+        <div class="status-group">
+          <span class="status-item" id="status-dataset">LibriSpeech 全量评测</span>
+          <span class="status-sep">|</span>
+          <span class="status-item">SNR <b id="status-snr">—</b></span>
+          <span class="status-sep">|</span>
+          <span class="status-item">WB-PESQ <b id="status-pesq">—</b></span>
+          <span class="status-sep">|</span>
+          <span class="status-item">18 项均值 <b id="status-attacks">—</b></span>
+          <span class="status-sep">|</span>
+          <a class="status-link" href="https://arxiv.org/abs/2508.17121" target="_blank" rel="noopener">论文原文 ↗</a>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="nle-lightbox" id="lightbox" aria-labelledby="lb-title">
+      <div class="lb-bar">
+        <span class="lb-title" id="lb-title">实验图表预览</span>
+        <button class="btn-tool" id="lb-close" type="button">关闭</button>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" alt="" />
+        <p class="lb-cap" id="lb-caption"></p>
+      </div>
+    </dialog>
+
+    <div class="nle-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script defer src="js/data-loader.js?v=20261211v18"></script>
+    <script defer src="js/audio-engine.js?v=20261211v14"></script>
+    <script defer src="js/audio-viz.js?v=20261211v15"></script>
+    <script defer src="js/editor-view.js?v=20261211v20"></script>
+    <script defer src="js/batch-view.js?v=20261211v19"></script>
+    <script defer src="js/benchmarks-view.js?v=20261211v20"></script>
+    <script defer src="js/localize-view.js?v=20261211v19"></script>
+    <script defer src="js/improve-view.js?v=20261211v19"></script>
+    <script defer src="js/arch-view.js?v=20261211v17"></script>
+    <script defer src="js/about-view.js?v=20261211v19"></script>
+    <script defer src="js/app.js?v=20261211v17"></script>
+  </body>
+</html>
